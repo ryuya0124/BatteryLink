@@ -81,7 +81,7 @@ export default function DashboardPage() {
       return brandMatch && batteryMatch;
     })
     .sort((a, b) => {
-      let comparison = 0;
+      let comparison: number;
       switch (filterSettings.sortBy) {
         case "name":
           comparison = a.name.localeCompare(b.name);

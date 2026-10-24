@@ -87,10 +87,13 @@ export const phoneModels = {
 export async function fetchWithAuth(
   input: RequestInfo,
   init: RequestInit = {},
-  getAccessTokenSilently: (opts?: any) => Promise<string>
+  getAccessTokenSilently: (opts: { authorizationParams: { audience: string } }) => Promise<string | undefined>
 ) {
   const audience = import.meta.env.VITE_AUTH0_AUDIENCE || "https://batt.ryuya-dev.net/";
   const token = await getAccessTokenSilently({ authorizationParams: { audience } });
+  if (!token) {
+    throw new Error("認証トークンを取得できませんでした。再度ログインしてください。");
+  }
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${token}`);
   return fetch(input, {

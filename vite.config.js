@@ -20,24 +20,19 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    // Keep the previous browser target while moving from Rollup to Rolldown.
+    target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-auth': ['@auth0/auth0-react'],
-          'vendor-ui': [
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-dropdown-menu',
-            '@radix-ui/react-label',
-            '@radix-ui/react-progress',
-            '@radix-ui/react-select',
-            '@radix-ui/react-slot',
-            '@radix-ui/react-switch',
-            '@radix-ui/react-tabs',
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+            { name: 'vendor-auth', test: /node_modules[\\/]@auth0[\\/]/ },
+            { name: 'vendor-ui', test: /node_modules[\\/]@radix-ui[\\/]/ },
+            { name: 'vendor-utils', test: /node_modules[\\/](clsx|tailwind-merge|class-variance-authority)[\\/]/ },
+            { name: 'vendor-motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+            { name: 'vendor-icons', test: /node_modules[\\/](lucide-react|react-icons)[\\/]/ },
           ],
-          'vendor-utils': ['clsx', 'tailwind-merge', 'class-variance-authority'],
-          'vendor-motion': ['framer-motion'],
-          'vendor-icons': ['lucide-react', 'react-icons'],
         },
       },
     },

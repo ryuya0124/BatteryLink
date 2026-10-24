@@ -162,6 +162,9 @@ export const AccountPage: React.FC = () => {
     try {
       // 1. 元アカウントのトークンを取得し保存
       const originalToken = await getAccessTokenSilently();
+      if (!originalToken) {
+        throw new Error("認証トークンを取得できませんでした。再度ログインしてください。");
+      }
       sessionStorage.setItem("linking_original_token", originalToken);
       sessionStorage.setItem("linking_provider", provider);
 
@@ -294,7 +297,7 @@ export const AccountPage: React.FC = () => {
                   <div className="account-providers grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
                     {SOCIAL_PROVIDERS.filter(p => !normalizedIdentities.some((id: any) => id.providerKey === p.provider)).map(p => {
                       let Icon: any = null;
-                      let btnClass = "";
+                      let btnClass: string;
                       if (p.provider === 'google-oauth2') { Icon = FaGoogle; btnClass = "bg-[#4285F4] dark:bg-[#1a2a3a] hover:bg-[#357ae8] dark:hover:bg-[#22334a] text-white"; }
                       else if (p.provider === 'facebook') { Icon = FaFacebook; btnClass = "bg-[#1877F3] dark:bg-[#1a2a3a] hover:bg-[#145db2] dark:hover:bg-[#22334a] text-white"; }
                       else if (p.provider === 'twitter') { Icon = FaTwitter; btnClass = "bg-[#1DA1F2] dark:bg-[#1a2a3a] hover:bg-[#1a8cd8] dark:hover:bg-[#22334a] text-white"; }

@@ -17,6 +17,16 @@ const domain = import.meta.env.VITE_AUTH0_DOMAIN || "auth0.ryuya-dev.net";
 const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID || "flFVecIEsCGbfbzV7uUAqQsYBbkAcDEg";
 const audience = import.meta.env.VITE_AUTH0_AUDIENCE || "https://batt.ryuya-dev.net/";
 
+// Helmet 3 uses React 19's native head tags. Release the static HTML fallbacks
+// before mounting so route metadata does not coexist with stale duplicates.
+document.head.querySelectorAll(
+  'title, meta[name="title"], meta[name="description"], meta[name="keywords"], ' +
+  'meta[name="robots"], link[rel="canonical"], meta[property="og:title"], ' +
+  'meta[property="og:description"], meta[property="og:url"], meta[property="og:image"], ' +
+  'meta[property="twitter:title"], meta[property="twitter:description"], ' +
+  'meta[property="twitter:url"], meta[property="twitter:image"]'
+).forEach(element => element.remove());
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <HelmetProvider>
