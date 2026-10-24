@@ -54,6 +54,7 @@ export const AccountPage: React.FC = () => {
   const fetchIdentitiesFromApi = useCallback(async () => {
     try {
       const token = await getAccessTokenSilently();
+      if (!token) throw new Error("認証トークンを取得できませんでした。再度ログインしてください。");
       const res = await fetch('/api/auth/identities', {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -121,6 +122,7 @@ export const AccountPage: React.FC = () => {
         try {
           // 現在のセッションは新規プロバイダ側になっている想定
           const linkToken = await getAccessTokenSilently();
+          if (!linkToken) throw new Error("認証トークンを取得できませんでした。再度ログインしてください。");
           const res = await fetch("/api/link-account", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -216,6 +218,7 @@ export const AccountPage: React.FC = () => {
     
     try {
       const token = await getAccessTokenSilently();
+      if (!token) throw new Error("認証トークンを取得できませんでした。再度ログインしてください。");
       const res = await fetch('/api/auth/account', {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
