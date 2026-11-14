@@ -3,9 +3,9 @@ overrides:
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
   undici@7.29.1: 7.30.1
 
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - browser-tabs-lock
-  - esbuild
-  - sharp
-  - workerd
+allowBuilds:
+  esbuild: true
+  workerd: true
+  browser-tabs-lock: true
+  '@tailwindcss/oxide': true
+  sharp: true
