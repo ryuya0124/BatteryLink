@@ -151,8 +151,8 @@ BatteryLink/
 
 ### 必要なもの
 
-- Node.js 24以上（テストでNode標準のSQLiteを使用）
-- pnpm 10.28.2（`package.json` の `packageManager` 指定）
+- Node.js 26.13.1以上の26系（`package.json` の `engines` 指定。テストでNode標準のSQLiteを使用）
+- pnpm 12.18.0（`package.json` の `packageManager` 指定）
 - ローカルのURLを許可したAuth0アプリケーション
 
 ```bash
@@ -162,6 +162,8 @@ pnpm install --frozen-lockfile
 ```
 
 pnpmをCorepack経由で使う環境では、以降の `pnpm` を `corepack pnpm` に読み替えられます。
+
+型チェックの `tsc` は `typescript-compiler` という別名でインストールするTypeScript 7を使います。ESLintと回帰テストで使うTypeScriptのJavaScript APIには、`typescript` の別名でTypeScript 6互換パッケージをインストールします。`typescript-eslint` の任意依存 `@typescript/native` は新しい開発版を要求するため、この名前を型チェック用コンパイラーには使用しません。
 
 ### 環境変数
 

@@ -9,3 +9,9 @@ allowBuilds:
   browser-tabs-lock: true
   '@tailwindcss/oxide': true
   sharp: true
+
+minimumReleaseAgeExclude:
+  - framer-motion@15.0.1
+  - motion-dom@15.0.1
+  - motion-utils@15.0.0
+  - '@cloudflare/vite-plugin@1.72.1'
